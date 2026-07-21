@@ -1,6 +1,6 @@
 /* WorldPop population-density dashboard.
  *
- * Loads a pre-aggregated 0.1-deg grid (web/data/{meta.json,density.bin}) produced
+ * Loads a pre-aggregated 0.1-deg grid (docs/data/{meta.json,density.bin}) produced
  * by preprocess.py, then renders the sum of the user-selected gender x age layers
  * as a log-scaled heatmap over a dark basemap. Filtering is done client-side by
  * summing the selected layers per cell and repainting an offscreen canvas that a

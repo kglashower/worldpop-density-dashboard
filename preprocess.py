@@ -4,8 +4,8 @@ Aggregate WorldPop 1km global GeoTIFFs into a compact 0.1-degree grid for the
 static browser dashboard.
 
 Input : datasets/global_{sex}_{age}_2026_CN_1km_R2025A_UA_v1.tif  (8 files)
-Output: web/data/density.bin  (columnar packed grid)
-        web/data/meta.json    (grid geometry, layer order, color-scale stats)
+Output: docs/data/density.bin  (columnar packed grid)
+        docs/data/meta.json    (grid geometry, layer order, color-scale stats)
 
 Each source raster is people-per-1km-cell (float32, nodata = -99999). The source
 grid is exactly 43200 x 17280 at 1/120 deg, covering lon [-180,180], lat [-60,84].
@@ -32,7 +32,7 @@ import rasterio
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASETS = os.path.join(HERE, "datasets")
-OUT_DIR = os.path.join(HERE, "web", "data")
+OUT_DIR = os.path.join(HERE, "docs", "data")
 
 # Coarse grid: 0.1 deg == 12 native pixels. Bounds match the source rasters.
 FACTOR = 12

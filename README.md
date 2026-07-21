@@ -20,9 +20,9 @@ can be hosted on **GitHub Pages** with no backend.
 ## How it works
 
 1. `preprocess.py` sum-aggregates the 8 GeoTIFFs (~2.1 GB) to a 1440×3600 0.1° grid,
-   keeps only populated cells (~803 k), and writes a compact `web/data/density.bin`
-   (~29 MB) + `web/data/meta.json`.
-2. The browser (`web/`) loads that grid once and, on every filter change, **sums the
+   keeps only populated cells (~803 k), and writes a compact `docs/data/density.bin`
+   (~29 MB) + `docs/data/meta.json`.
+2. The browser (`docs/`) loads that grid once and, on every filter change, **sums the
    selected gender×age layers per cell** and repaints a canvas that a deck.gl
    `BitmapLayer` draws over a MapLibre dark basemap. Filtering is instant; no raw
    raster is ever sent to the client.
@@ -33,29 +33,27 @@ Requires the 8 rasters in `datasets/` (see filenames above).
 
 ```bash
 pip install -r requirements.txt
-python3 preprocess.py          # writes web/data/density.bin + meta.json
+python3 preprocess.py          # writes docs/data/density.bin + meta.json
 ```
 
 ## Run locally
 
-Browsers block `fetch()` over `file://`, so serve the `web/` folder:
+Browsers block `fetch()` over `file://`, so serve the `docs/` folder:
 
 ```bash
-cd web
+cd docs
 python3 -m http.server 8137
 # open http://localhost:8137
 ```
 
 ## Deploy to GitHub Pages
 
-`web/` is fully static (libraries load from CDN; basemap tiles from CARTO/OSM).
+`docs/` is fully static (libraries load from CDN; basemap tiles from CARTO/OSM).
 
-1. Commit the repo. `datasets/` is git-ignored — only the small `web/data/*` is
+1. Commit the repo. `datasets/` is git-ignored — only the small `docs/data/*` is
    committed (well under the 100 MB/file GitHub limit).
-2. In the repo settings enable **Pages**, then either:
-   - set the source folder to `/web` (if supported for your setup), **or**
-   - copy the contents of `web/` to the repo root or a `docs/` folder and point Pages
-     at that.
+2. In the repo's **Settings → Pages**: set Source = "Deploy from a branch",
+   Branch = `main`, Folder = `/docs`.
 3. The dashboard is served at `https://<user>.github.io/<repo>/`.
 
 ## Files
@@ -64,7 +62,7 @@ python3 -m http.server 8137
 |------|---------|
 | `preprocess.py` | Aggregate rasters → compact grid |
 | `requirements.txt` | Python deps (rasterio, numpy) |
-| `web/index.html` | Dashboard markup |
-| `web/style.css` | Styling |
-| `web/app.js` | Data decode, filtering, rendering |
-| `web/data/*` | Generated grid (`density.bin`, `meta.json`) |
+| `docs/index.html` | Dashboard markup |
+| `docs/style.css` | Styling |
+| `docs/app.js` | Data decode, filtering, rendering |
+| `docs/data/*` | Generated grid (`density.bin`, `meta.json`) |
