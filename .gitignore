@@ -1,0 +1,12 @@
+# Source WorldPop rasters — 2.1 GB, do NOT commit (exceeds GitHub file limits).
+# Re-download from https://hub.worldpop.org/ and re-run preprocess.py to regenerate.
+datasets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WorldPop Population Density (Ages 5–24, 2026)</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside id="panel">
+    <header>
+      <h1>Population Density</h1>
+      <p class="sub">WorldPop · 1&nbsp;km aggregated to ~11&nbsp;km · 2026</p>
+    </header>
+
+    <section class="filters">
+      <div class="group">
+        <div class="group-head">
+          <h2>Gender</h2>
+          <button class="mini" data-all="sex">All</button>
+        </div>
+        <label class="chk"><input type="checkbox" class="sex" value="f" checked /><span>Female</span></label>
+        <label class="chk"><input type="checkbox" class="sex" value="m" checked /><span>Male</span></label>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>Age group</h2>
+          <button class="mini" data-all="age">All</button>
+        </div>
+        <label class="chk"><input type="checkbox" class="age" value="05" checked /><span>5&ndash;9</span></label>
+        <label class="chk"><input type="checkbox" class="age" value="10" checked /><span>10&ndash;14</span></label>
+        <label class="chk"><input type="checkbox" class="age" value="15" checked /><span>15&ndash;19</span></label>
+        <label class="chk"><input type="checkbox" class="age" value="20" checked /><span>20&ndash;24</span></label>
+      </div>
+    </section>
+
+    <section class="readout">
+      <div class="total-label">People shown</div>
+      <div id="total" class="total">–</div>
+    </section>
+
+    <section class="legend">
+      <div class="legend-title">People per ~11&nbsp;km cell <span class="muted">(log scale)</span></div>
+      <div id="legend-bar" class="legend-bar"></div>
+      <div id="legend-ticks" class="legend-ticks"></div>
+    </section>
+
+    <footer>
+      <p class="disclaimer">⚠ Covers <strong>ages 5–24 only</strong> (no 0–4 or 25+). Source: WorldPop R2025A, constrained &amp; unadjusted, 2026.</p>
+    </footer>
+  </aside>
+
+  <div id="loading">Loading population data…</div>
+  <div id="empty-hint" hidden>Select at least one gender and one age group.</div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@9.0.36/dist.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
