@@ -4,6 +4,8 @@ Interactive map of world population density (WorldPop, 2026), filterable by
 **gender** and **age group** with full zoom & pan. Built as fully static files so it
 can be hosted on **GitHub Pages** with no backend.
 
+**Live demo:** https://kglashower.github.io/worldpop-density-dashboard/
+
 ![ages 5–24 only](https://img.shields.io/badge/coverage-ages%205%E2%80%9324%20only-orange)
 
 ## Data scope & caveats
